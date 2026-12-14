@@ -1,0 +1,14 @@
+/* style.css is a global css file that is included in every page. You must create css file for any compoent inside style folder only */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --drawer_width: 240px;
+  --header_height: 55px;
+  /* --drawer_height: 240px;
+  --drawer_height: 240px;
+  --drawer_height: 240px; */
+}

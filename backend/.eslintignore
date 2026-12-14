@@ -1,0 +1,6 @@
+# Preserved starter files are not part of the new P0 application surface.
+controllers/auth.controller.js
+routes/user.routes.js
+utils/helpers/app.helper.js
+utils/helpers/nodemailer.js
+view/email-templates/verifyUser.js

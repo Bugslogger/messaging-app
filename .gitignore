@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+calling-system/
+coverage/
+dist/
+build/
+.gradle/
+Pods/
+DerivedData/
+*.keystore
+*.jks
+*.p8
+*.p12
+*.pem

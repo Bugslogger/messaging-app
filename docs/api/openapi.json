@@ -1,0 +1,9 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Messaging Platform API", "version": "0.1.0", "description": "P0 contract skeleton. P1 routes are added only after native and cryptographic prerequisites pass." },
+  "servers": [{ "url": "/" }],
+  "paths": {
+    "/health": { "get": { "summary": "Health check", "responses": { "200": { "description": "Service is healthy" } } } },
+    "/ready": { "get": { "summary": "Readiness check", "responses": { "200": { "description": "Service is ready" } } } }
+  }
+}

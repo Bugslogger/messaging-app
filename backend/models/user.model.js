@@ -1,62 +1,9 @@
-module.exports = (connection, Sequelize) => {
-  const User = connection.define(
-    "users",
-    {
-      id: { type: Sequelize.INTEGER, primaryKey: true, autoIncrement: true },
-      uid: { type: Sequelize.STRING, unique: true }, // unique identifier
-      fullname: {
-        type: Sequelize.STRING,
-        allowNull: false,
-      },
-      email: {
-        type: Sequelize.STRING,
-        allowNull: false,
-        unique: true,
-        validate: {
-          isEmail: {
-            msg: "Must be a valid email address.",
-          },
-          notEmpty: {
-            msg: "Email cannot be empty.",
-          },
-        },
-      },
-      password: {
-        type: Sequelize.STRING,
-        allowNull: false,
-      },
-      contact: {
-        type: Sequelize.STRING,
-      },
-      address: {
-        type: Sequelize.TEXT,
-      },
-      role: {
-        type: Sequelize.TEXT,
-      },
-      status: {
-        type: Sequelize.ENUM,
-        values: ["Active", "Disabled", "Suspended"],
-        defaultValue: "Active",
-      },
-      isVerified: {
-        type: Sequelize.BOOLEAN,
-        allowNull: false,
-        defaultValue: false,
-      },
-      createdon: {
-        type: Sequelize.DATE,
-        allowNull: true,
-      },
-      updatedon: {
-        type: Sequelize.DATE,
-        allowNull: true,
-      },
-    },
-    {
-      timestamps: false, // Disable automatic timestamps
-    }
-  );
-
-  return User;
-};
+﻿module.exports = (connection, DataTypes) => connection.define("User", {
+  id: { type: DataTypes.UUID, primaryKey: true, defaultValue: DataTypes.UUIDV4 },
+  phone_e164: { type: DataTypes.STRING(20), allowNull: false, unique: true },
+  display_name: { type: DataTypes.STRING(120) },
+  avatar_ref: { type: DataTypes.TEXT },
+  privacy_settings: { type: DataTypes.JSONB, allowNull: false, defaultValue: {} },
+  created_at: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
+  deleted_at: { type: DataTypes.DATE },
+}, { tableName: "users", timestamps: false });

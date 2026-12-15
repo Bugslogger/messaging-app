@@ -1,14 +1,21 @@
-require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
 const { Client } = require("pg");
-const { url } = require("../config/db.config");
+const { url, ssl, schema, connectionOptions } = require("../config/db.config");
 
 const migrationDirectory = path.join(__dirname, "..", "migrations");
 const run = async () => {
-  const client = new Client({ connectionString: url, connectionTimeoutMillis: 5000 });
-  await client.connect();
+  const client = new Client({ connectionString: url, ssl, options: connectionOptions, connectionTimeoutMillis: 5000, statement_timeout: 30000 });
   try {
+    await client.connect();
+    // Serialize deploys, including creation of the migration ledger.
+    await client.query("SELECT pg_advisory_lock(78193024)");
+    const tables = await client.query("SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname = $1", [schema]);
+    if (tables.rowCount && !tables.rows.some((row) => row.tablename === "schema_migrations")) {
+      throw new Error("Existing unmanaged tables require a separate DATABASE_SCHEMA");
+    }
+    await client.query(`CREATE SCHEMA IF NOT EXISTS "${schema}"`);
+    await client.query(`SET search_path TO "${schema}", pg_catalog`);
     await client.query("CREATE TABLE IF NOT EXISTS schema_migrations (filename text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())");
     const files = fs.readdirSync(migrationDirectory).filter((file) => file.endsWith(".sql")).sort();
     for (const filename of files) {
@@ -29,4 +36,8 @@ const run = async () => {
     await client.end();
   }
 };
-run().catch((error) => { console.error(error.message); process.exitCode = 1; });
+if (require.main === module) {
+  run().catch(() => { console.error("Migration failed; inspect database connectivity, permissions and schema."); process.exitCode = 1; });
+}
+
+module.exports = { run };

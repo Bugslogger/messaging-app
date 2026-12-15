@@ -25,12 +25,10 @@ const useValidateUser = () => {
       sameSite: AUTH_COOKIE_CONFIG.sameSite,
     });
     const token = cookie.get(cookieName);
-    console.log("token: ", token);
 
     if (token) {
       try {
         const decoded = jwtDecode(token);
-        console.log(decoded);
 
         const { exp } = decoded;
         const currentDate = new Date();

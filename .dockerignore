@@ -1,0 +1,16 @@
+.git
+.local
+**/node_modules
+**/.env
+**/.env.*
+**/*.log
+**/coverage
+**/dist
+**/build
+mobile
+react-app
+**/*.keystore
+**/*.jks
+**/*.pem
+**/*.p8
+**/*.p12

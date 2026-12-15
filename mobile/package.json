@@ -7,7 +7,8 @@
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "lint": "eslint .",
-    "test": "jest --runInBand"
+    "test": "jest --runInBand",
+    "bundle:android": "node script/bundle.js"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^2.1.0",
@@ -19,6 +20,8 @@
     "formik": "^2.4.6",
     "react": "18.3.1",
     "react-native": "0.76.9",
+    "react-native-safe-area-context": "4.14.1",
+    "react-native-screens": "4.4.0",
     "react-redux": "^9.2.0",
     "yup": "^1.6.1"
   },

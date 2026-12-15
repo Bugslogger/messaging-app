@@ -1,0 +1,11 @@
+ALTER TABLE devices ADD COLUMN label varchar(80);
+ALTER TABLE sessions ADD COLUMN rotated_at timestamptz;
+ALTER TABLE sessions ADD COLUMN replaced_by_id uuid REFERENCES sessions(id) ON DELETE SET NULL;
+CREATE UNIQUE INDEX sessions_refresh_hash_idx ON sessions (refresh_hash);
+CREATE INDEX sessions_family_idx ON sessions (token_family);
+CREATE INDEX sessions_device_idx ON sessions (device_id);
+ALTER TABLE otp_challenges ADD COLUMN request_ip_hash text;
+ALTER TABLE otp_challenges ADD COLUMN delivered_at timestamptz;
+CREATE INDEX otp_phone_created_idx ON otp_challenges (phone_e164, created_at DESC);
+CREATE INDEX otp_ip_created_idx ON otp_challenges (request_ip_hash, created_at DESC);
+CREATE INDEX otp_expiry_idx ON otp_challenges (expires_at);

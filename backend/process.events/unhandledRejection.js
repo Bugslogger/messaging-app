@@ -1,5 +1,5 @@
 const logger = require("../utils/logger/logger");
-process.on("unhandledRejection", (error) => {
-  logger.error({ error: error instanceof Error ? error.message : String(error) }, "unhandled rejection");
+process.on("unhandledRejection", () => {
+  logger.error("Unhandled rejection; process exiting");
   process.exit(1);
 });

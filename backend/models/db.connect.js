@@ -1,19 +1,14 @@
-const config = require("../config/db.config"); // import database config
+const { Sequelize, DataTypes } = require("sequelize");
+const { url, options } = require("../config/db.config");
 
-const Sequelize = require("sequelize");
+// Migrations own the schema. Never call sync() here or during startup.
+const connection = new Sequelize(url, options);
 
-const connection = new Sequelize(config.DB, config.USER, config.PASSWORD, {
-  host: config.HOST,
-  dialect: config.dialect,
-  pool: config.pool,
-  timezone: config.timezone,
-});
-
-const db = {};
-db.connection = connection;
-db.Sequelize = Sequelize;
-
-// models
-db.user = require("./user.model")(connection, Sequelize);
-
-module.exports = db;
+module.exports = {
+  connection,
+  Sequelize,
+  user: require("./user.model")(connection, DataTypes),
+  device: require("./device.model")(connection, DataTypes),
+  session: require("./session.model")(connection, DataTypes),
+  otpChallenge: require("./otp-challenge.model")(connection, DataTypes),
+};

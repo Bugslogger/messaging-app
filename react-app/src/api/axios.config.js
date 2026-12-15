@@ -19,7 +19,6 @@ const interceptor = api.interceptors.request.use((config) => {
   const token = cookie.get(AUTH_COOKIE_CONFIG.cookieName);
 
   // ✅ Modify request config before sending
-  console.log("Outgoing Request:", config);
 
   // Only attach Authorization header if config.withAuth is true
   if (config.withCredentials) {
@@ -37,7 +36,6 @@ const interceptor = api.interceptors.request.use((config) => {
 });
 
 const responseInterceptor = api.interceptors.response.use((config) => {
-  console.log("Response Interceptor: ", config);
 
   return config;
 });

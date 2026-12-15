@@ -2,7 +2,7 @@
 
 ## Binding choices
 
-The implementation follows `CODEX_SPEC.md`: React Native CLI/JavaScript, React Navigation, Redux Toolkit, React Redux, TanStack Query, Axios, Formik/Yup, SQLite, Keychain/Keystore, Node.js/Express, Sequelize/PostgreSQL, Socket.IO, Redis/BullMQ, S3-compatible storage, Docker/Nginx, LiveKit, OpenAPI, Jest/Supertest, Winston/Morgan, and Prometheus/Grafana.
+The recorded specification baseline is React Native CLI/JavaScript, React Navigation, Redux Toolkit, React Redux, TanStack Query, Axios, Formik/Yup, SQLite, Keychain/Keystore, Node.js/Express, Sequelize/PostgreSQL, Socket.IO, Redis/BullMQ, S3-compatible storage, Docker/Nginx, LiveKit, OpenAPI, Jest/Supertest, Winston/Morgan, and Prometheus/Grafana. The user supplied specification version 1.0 (14 December 2026), restored verbatim to root CODEX_SPEC.md on 15 December 2026. Sections 2, 11 and 12 govern compatibility, infrastructure and milestone acceptance; native/security claims still require actual evidence.
 
 The existing backend is CommonJS, so the new backend keeps CommonJS consistently. The existing `react-app/` is preserved and remains a later web client.
 
@@ -19,4 +19,4 @@ Inspection was performed from clean shallow clones on 14 December 2026. The refe
 
 Passed: Node.js `v20.20.2`, npm `10.8.2`, Java `21.0.7`, Android SDK/ADB available, Docker CLI available.
 
-Blocked: Docker daemon was unavailable during the check; Xcode is unavailable on the Windows host; no React Native CLI/native project or verified Signal/LiveKit native bindings are present. P1 is therefore not started.
+These prerequisite results are historical, not the current host inventory. Native Android/iOS projects now exist. Current verification and blockers are recorded in IMPLEMENTATION_STATUS.md: Docker is running, but this host resolves Java 8, no standard Android SDK location was found, and Xcode is unavailable on Windows. Reviewed encryption/storage/call bindings and native builds remain unverified. Native messaging/call compatibility remains unverified. P1 backend auth was subsequently authorized and implemented as described in ADR 0003.
